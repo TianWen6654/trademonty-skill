@@ -87,7 +87,8 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       needs.refresh.result == 'success' &&
-      needs.refresh.outputs.changed == 'true'
+      needs.refresh.outputs.changed == 'true' &&
+      (github.event.repository.fork != true || vars.ENABLE_DASHBOARD_PR == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
