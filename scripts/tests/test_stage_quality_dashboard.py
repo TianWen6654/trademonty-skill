@@ -20,7 +20,8 @@ def test_write_job_requires_successful_changed_main_refresh():
     assert publish["needs"] == "refresh"
     assert publish["if"] == (
         "github.ref == 'refs/heads/main' && needs.refresh.result == 'success' && "
-        "needs.refresh.outputs.changed == 'true'"
+        "needs.refresh.outputs.changed == 'true' && "
+        "(github.event.repository.fork != true || vars.ENABLE_DASHBOARD_PR == 'true')"
     )
     assert publish["permissions"] == {"contents": "write", "pull-requests": "write"}
     for job in (refresh, publish):
