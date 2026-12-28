@@ -170,6 +170,10 @@ APIキーや実測価格がない場合はNEUTRALを生成せず、対象シグ�
 欠損・非有限ならその項目だけ省略し、5日リターンが欠損・非有限なら記録しません。
 バッチの `--holding-periods` には `5` を含めてください。順序は終了価格に影響しません。
 
+バッチ記録でも手動記録と同じく、`predicted_direction` は `LONG` または `SHORT` と
+正確に一致する必要があります。値がない場合や `short`、`BUY` などの場合は、警告を
+出してスキップし、結果を記録しません。`direction` など別名の項目は読み取りません。
+
 バッチ概要の `processed` と `skipped` を確認してください。全件スキップ時は
 診断用のバッチ概要のみを書き、終了コード1になります。一部成功時は有効な記録を
 保存して終了コード0になります。スキップした対象の既存記録は上書きしません。
@@ -204,3 +208,10 @@ python3 skills/signal-postmortem/scripts/postmortem_recorder.py \
 リターンは捏造しません。分析時は元のスキル・月の成績に加えますが、5日平均は
 観測値だけで計算します。観測数は `return_samples_5d`、未観測はnull/N/Aです。
 過去に保存済みの不正な実績は自動修復されないため、別途確認してください。
+
+分析時の5日平均は2種類あります。`avg_return_5d`（Avg Return (5d)）は価格変化率
+そのものなので、SHORTシグナルが的中すると負になります。`avg_signal_return_5d`
+（Avg Return in Signal Direction (5d)）はSHORTの符号を反転した、シグナル方向の
+平均です。`predicted_direction` がLONGまたはSHORTでない記録は後者に含めず、
+対象件数を `signal_return_samples_5d` に示します。重み調整案と改善 backlog は
+どちらの平均も使いません。

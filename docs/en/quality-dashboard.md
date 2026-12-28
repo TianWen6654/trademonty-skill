@@ -19,7 +19,7 @@ Snapshot as of: `2026-12-22T14:10:04Z`
 
 | Total | production | beta | Knowledge-only | Executable | Executable with tests | Executable without tests |
 |---:|---:|---:|---:|---:|---:|---:|
-| 88 | 63 | 19 | 3 | 83 | 83 | 0 |
+| 93 | 63 | 19 | 3 | 88 | 88 | 0 |
 
 Knowledge-only is a catalog label. Executable skills contain Python code outside tests and package initializers. Test presence counts files matching `test_*.py` in `scripts/tests/` or `tests/`, regardless of test results.
 
@@ -27,7 +27,7 @@ Knowledge-only is a catalog label. Executable skills contain Python code outside
 
 - Aggregate coverage target: 75.0%
 - Aggregate coverage floor: 75.0%
-- Executable skills with tests: 100.0% (83/83)
+- Executable skills with tests: 100.0% (88/88)
 - Allowed failures: 0 (target 0)
 
 ## End-to-end replay
@@ -43,7 +43,7 @@ Knowledge-only is a catalog label. Executable skills contain Python code outside
 | FINVIZ | 4 |
 | ALPACA | 2 |
 | other external provider | 8 |
-| offline (no external data source) | 43 |
+| offline (no external data source) | 48 |
 
 ## Beta pipeline
 
@@ -76,6 +76,7 @@ Days since the current beta period began on main, through the snapshot date (UTC
 | Skill | Status | Executable | Tests | Coverage |
 |---|---|---|---|---|
 | **Backtest Expert** (`backtest-expert`) | production | yes | yes | 85.5% |
+| **Blind Backtest Replication** (`blind-backtest-replication`) | other (experimental) | yes | yes | not yet measured |
 | **Breadth Chart Analyst** (`breadth-chart-analyst`) | production | yes | yes | 98.1% |
 | **Breakout Breadth Analyzer** (`breakout-breadth-analyzer`) | other (experimental) | yes | yes | 93.0% |
 | **Breakout Trade Planner** (`breakout-trade-planner`) | production | yes | yes | 83.5% |
@@ -101,6 +102,7 @@ Days since the current beta period began on main, through the snapshot date (UTC
 | **Edge Strategy Designer** (`edge-strategy-designer`) | production | yes | yes | 99.3% |
 | **Edge Strategy Reviewer** (`edge-strategy-reviewer`) | production | yes | yes | 95.5% |
 | **Event Edge Miner** (`event-edge-miner`) | other (experimental) | yes | yes | 92.2% |
+| **Execution Feasibility Analyzer** (`execution-feasibility-analyzer`) | other (experimental) | yes | yes | not yet measured |
 | **Exit Manager** (`exit-manager`) | production | yes | yes | 95.2% |
 | **Exposure Coach** (`exposure-coach`) | production | yes | yes | 84.0% |
 | **Failed Rally Screener** (`failed-rally-screener`) | other (experimental) | yes | yes | 91.1% |
@@ -114,6 +116,7 @@ Days since the current beta period began on main, through the snapshot date (UTC
 | **Kanchi Dividend Review Monitor** (`kanchi-dividend-review-monitor`) | production | yes | yes | 86.6% |
 | **Kanchi Dividend SOP** (`kanchi-dividend-sop`) | production | yes | yes | 87.0% |
 | **Kanchi Dividend US Tax Accounting** (`kanchi-dividend-us-tax-accounting`) | production | yes | yes | 100.0% |
+| **Lookahead Bias Tester** (`lookahead-bias-tester`) | other (experimental) | yes | yes | not yet measured |
 | **Macro Regime Detector** (`macro-regime-detector`) | production | yes | yes | 87.0% |
 | **manifoldbt Backtester** (`manifoldbt-backtester`) | beta | yes | yes | 87.8% |
 | **Market Breadth Analyzer** (`market-breadth-analyzer`) | production | yes | yes | 93.5% |
@@ -130,6 +133,7 @@ Days since the current beta period began on main, through the snapshot date (UTC
 | **Position Sizer** (`position-sizer`) | production | yes | yes | 95.1% |
 | **Pre-Trade Discipline Gate** (`pre-trade-discipline-gate`) | production | yes | yes | 93.3% |
 | **Quant Method Selector** (`quant-method-selector`) | other (experimental) | no | yes | not yet measured |
+| **Rebound Episode Analyzer** (`rebound-episode-analyzer`) | other (experimental) | yes | yes | not yet measured |
 | **Relative Strength Ranker** (`relative-strength-ranker`) | beta | yes | yes | 86.2% |
 | **Residual Edge Analyzer** (`residual-edge-analyzer`) | beta | yes | yes | 82.4% |
 | **Scenario Analyzer** (`scenario-analyzer`) | production | no | yes | not yet measured |
@@ -144,6 +148,7 @@ Days since the current beta period began on main, through the snapshot date (UTC
 | **Stockbee Exhaustion Hammer Screener** (`stockbee-exhaustion-hammer-screener`) | beta | yes | yes | 87.6% |
 | **Stockbee Momentum Burst Screener** (`stockbee-momentum-burst-screener`) | beta | yes | yes | 85.8% |
 | **Stockbee Setup Fluency Trainer** (`stockbee-setup-fluency-trainer`) | beta | yes | yes | 89.3% |
+| **Strategy Ablation Analyzer** (`strategy-ablation-analyzer`) | other (experimental) | yes | yes | not yet measured |
 | **Strategy Pivot Designer** (`strategy-pivot-designer`) | production | yes | yes | 94.1% |
 | **Strategy Portfolio Analyzer** (`strategy-portfolio-analyzer`) | beta | yes | yes | 94.5% |
 | **Strategy Research Journal** (`strategy-research-journal`) | beta | yes | yes | 91.4% |
@@ -177,14 +182,14 @@ Collection time above is not the measurement time of every input. A matching gen
 | open\_high\_severity\_issues | not applicable (live issue state) | 2026-12-22T14:10:04Z | https://github.com/tradermonty/claude-trading-skills/issues |
 | last\_successful\_ci\_timestamp | 67525e633376c04e91d259853f2f4951879158e8 | 2026-12-21T16:53:36Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50849032790 |
 | drift\_status | b1d0c9909422fe83add4c667097401c366404c9e | 2026-12-22T06:28:13Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50988495309 |
-| production\_verification\_declarations | 6f530aa3e1a3c84d0915e083cd5e86825c508928 | 2026-12-22T14:10:04Z | skills-index.yaml; config/ci-test-policy.yaml; examples/workflows/replay-coverage.yaml |
+| production\_verification\_declarations | not-yet-measured | not-yet-measured | skills-index.yaml |
 | executed\_smoke\_count | b1d0c9909422fe83add4c667097401c366404c9e | 2026-12-22T06:24:09Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50988743663/artifacts/17518008327 |
 | workflow\_replay | b1d0c9909422fe83add4c667097401c366404c9e | 2026-12-22T06:28:13Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50988495309/artifacts/17517677906 |
 | latest\_successful\_live\_sample | not-yet-measured | not-yet-measured | not-yet-measured |
 
 ## Production verification declarations
 
-Catalog declarations only; this collection does not re-run the underlying audits.
+Counts use the current production entries in skills-index.yaml. The generator does not repeat the audits.
 
 | Axis | passed | not_verified | not_applicable |
 |---|---:|---:|---:|
@@ -192,8 +197,8 @@ Catalog declarations only; this collection does not re-run the underlying audits
 | empirical\_validation | 0 | 55 | 8 |
 | end\_to\_end\_replay | 4 | 33 | 26 |
 | financial\_logic\_review | 0 | 62 | 1 |
-| instruction\_contract | 3 | 60 | 0 |
-| security\_review | 23 | 40 | 0 |
+| instruction\_contract | 4 | 59 | 0 |
+| security\_review | 17 | 46 | 0 |
 | unit\_tests | 16 | 44 | 3 |
 | workflow\_contract | 4 | 33 | 26 |
 

@@ -1,5 +1,6 @@
 skill,coverage,nightly,synthetic_cli,weekly_sample,reason
 backtest-expert,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
+blind-backtest-replication,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 breadth-chart-analyst,smoke,detect_breadth_values.py --help,,unavailable,
 breakout-breadth-analyzer,smoke,analyze_breakout_breadth.py --help,,unavailable,
 breakout-trade-planner,smoke,plan_breakout_trades.py --help,,unavailable,
@@ -25,6 +26,7 @@ edge-signal-aggregator,smoke,aggregate_signals.py --help,,unavailable,
 edge-strategy-designer,smoke,design_strategy_drafts.py --help,,unavailable,
 edge-strategy-reviewer,smoke,review_strategy_drafts.py --help,,unavailable,
 event-edge-miner,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
+execution-feasibility-analyzer,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 exit-manager,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 exposure-coach,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 failed-rally-screener,smoke,screen_failed_rally.py --help,,unavailable,
@@ -38,6 +40,7 @@ japan-trader-tax-guide,excluded,no script,,unavailable,No executable script for 
 kanchi-dividend-review-monitor,smoke,ineligible,test_kanchi_public_fictional_cli_contract[kanchi-dividend-review-monitor],excluded-personal,
 kanchi-dividend-sop,smoke,build_entry_signals.py --help,,unavailable,
 kanchi-dividend-us-tax-accounting,smoke,ineligible,test_kanchi_public_fictional_cli_contract[kanchi-dividend-us-tax-accounting],excluded-personal,
+lookahead-bias-tester,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 macro-regime-detector,both,macro_regime_detector.py --help,,sample,
 manifoldbt-backtester,smoke,run_backtest.py --help,,unavailable,
 market-breadth-analyzer,both,market_breadth_analyzer.py --help,,sample,
@@ -54,6 +57,7 @@ portfolio-manager,smoke,review_csv.py --help,test_portfolio_offline_long_short,e
 position-sizer,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 pre-trade-discipline-gate,smoke,check_pre_trade_discipline.py --help,test_gate_journals_over_budget_order,excluded-personal,
 quant-method-selector,excluded,no script,,unavailable,No executable script for a CLI smoke.
+rebound-episode-analyzer,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 relative-strength-ranker,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 residual-edge-analyzer,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 scenario-analyzer,excluded,no script,,unavailable,No executable script for a CLI smoke.
@@ -68,6 +72,7 @@ stockbee-episodic-pivot-analyzer,smoke,analyze_ep.py --help,,unavailable,
 stockbee-exhaustion-hammer-screener,smoke,screen_exhaustion_hammer.py --help,,unavailable,
 stockbee-momentum-burst-screener,smoke,screen_momentum_burst.py --help,,unavailable,
 stockbee-setup-fluency-trainer,smoke,build_model_book.py --help,,unavailable,
+strategy-ablation-analyzer,excluded,ineligible,,unavailable,No required third-party dependency for the nightly runner.
 strategy-pivot-designer,smoke,detect_stagnation.py --help,,unavailable,
 strategy-portfolio-analyzer,excluded,ineligible,,unavailable,Declared help command is outside nightly dependency scope.
 strategy-research-journal,excluded,ineligible,,unavailable,Declared help command is outside nightly dependency scope.

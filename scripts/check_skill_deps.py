@@ -184,6 +184,13 @@ class SmokeContract:
 # substring (the fixture expectation). Issue #507 added the rest and runs them
 # from the committed ``.skill`` archives.
 SMOKE_CONTRACTS: dict[str, list[SmokeContract]] = {
+    "blind-backtest-replication": [
+        SmokeContract(
+            "skills/blind-backtest-replication/scripts/replicate.py",
+            ("--help",),
+            expect_out=("usage:", "prepare"),
+        )
+    ],
     "breakout-trade-planner": [
         SmokeContract(
             "skills/breakout-trade-planner/scripts/plan_breakout_trades.py",
@@ -261,6 +268,13 @@ SMOKE_CONTRACTS: dict[str, list[SmokeContract]] = {
             expect_out=("usage:", "--prices"),
         )
     ],
+    "execution-feasibility-analyzer": [
+        SmokeContract(
+            "skills/execution-feasibility-analyzer/scripts/replay_execution.py",
+            ("--help",),
+            expect_out=("usage:", "--manifest"),
+        )
+    ],
     "ftd-detector": [
         SmokeContract(
             "skills/ftd-detector/scripts/ftd_detector.py",
@@ -280,6 +294,13 @@ SMOKE_CONTRACTS: dict[str, list[SmokeContract]] = {
             "skills/institutional-flow-tracker/scripts/track_institutional_flow.py",
             ("--help",),
             expect_out=("usage:", "--min-market-cap"),
+        )
+    ],
+    "lookahead-bias-tester": [
+        SmokeContract(
+            "skills/lookahead-bias-tester/scripts/lookahead.py",
+            ("--help",),
+            expect_out=("usage:", "--manifest"),
         )
     ],
     "macro-regime-detector": [
@@ -351,6 +372,13 @@ SMOKE_CONTRACTS: dict[str, list[SmokeContract]] = {
             expect_out=("usage:", "--input-format"),
         )
     ],
+    "rebound-episode-analyzer": [
+        SmokeContract(
+            "skills/rebound-episode-analyzer/scripts/rebound.py",
+            ("--help",),
+            expect_out=("usage:", "--input"),
+        )
+    ],
     "signal-postmortem": [
         SmokeContract(
             "skills/signal-postmortem/scripts/postmortem_recorder.py",
@@ -391,6 +419,13 @@ SMOKE_CONTRACTS: dict[str, list[SmokeContract]] = {
             "skills/stockbee-setup-fluency-trainer/scripts/build_model_book.py",
             ("--help",),
             expect_out=("usage:", "ingest"),
+        )
+    ],
+    "strategy-ablation-analyzer": [
+        SmokeContract(
+            "skills/strategy-ablation-analyzer/scripts/ablate.py",
+            ("--help",),
+            expect_out=("usage:", "--manifest"),
         )
     ],
     "strategy-portfolio-analyzer": [

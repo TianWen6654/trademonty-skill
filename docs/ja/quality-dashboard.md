@@ -19,7 +19,7 @@ generated: true
 
 | 合計 | 本番 | ベータ | 知識のみ | 実行可能 | 実行可能・テストあり | 実行可能・テストなし |
 |---:|---:|---:|---:|---:|---:|---:|
-| 88 | 63 | 19 | 3 | 83 | 83 | 0 |
+| 93 | 63 | 19 | 3 | 88 | 88 | 0 |
 
 「知識のみ」はカタログの分類です。実行可能なスキルにはテストとパッケージ初期化用ファイルを除くPython コードがあります。テストの有無は `scripts/tests/` または `tests/` 直下の `test_*.py` で判定します。合否はこの集計に含めません。
 
@@ -27,7 +27,7 @@ generated: true
 
 - 全体カバレッジ目標: 75.0%
 - 全体カバレッジ下限: 75.0%
-- テストがある実行可能スキルの割合: 100.0% (83/83)
+- テストがある実行可能スキルの割合: 100.0% (88/88)
 - 許容失敗: 0 (目標 0)
 
 ## E2E リプレイ
@@ -43,7 +43,7 @@ generated: true
 | FINVIZ | 4 |
 | ALPACA | 2 |
 | その他の外部プロバイダ | 8 |
-| オフライン（外部データなし） | 43 |
+| オフライン（外部データなし） | 48 |
 
 ## ベータパイプライン
 
@@ -76,6 +76,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | スキル | ステータス | 実行可能 | テスト | カバレッジ |
 |---|---|---|---|---|
 | **Backtest Expert** (`backtest-expert`) | 本番 | はい | はい | 85.5% |
+| **Blind Backtest Replication** (`blind-backtest-replication`) | その他 (experimental) | はい | はい | not yet measured |
 | **Breadth Chart Analyst** (`breadth-chart-analyst`) | 本番 | はい | はい | 98.1% |
 | **Breakout Breadth Analyzer** (`breakout-breadth-analyzer`) | その他 (experimental) | はい | はい | 93.0% |
 | **Breakout Trade Planner** (`breakout-trade-planner`) | 本番 | はい | はい | 83.5% |
@@ -101,6 +102,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | **Edge Strategy Designer** (`edge-strategy-designer`) | 本番 | はい | はい | 99.3% |
 | **Edge Strategy Reviewer** (`edge-strategy-reviewer`) | 本番 | はい | はい | 95.5% |
 | **Event Edge Miner** (`event-edge-miner`) | その他 (experimental) | はい | はい | 92.2% |
+| **Execution Feasibility Analyzer** (`execution-feasibility-analyzer`) | その他 (experimental) | はい | はい | not yet measured |
 | **Exit Manager** (`exit-manager`) | 本番 | はい | はい | 95.2% |
 | **Exposure Coach** (`exposure-coach`) | 本番 | はい | はい | 84.0% |
 | **Failed Rally Screener** (`failed-rally-screener`) | その他 (experimental) | はい | はい | 91.1% |
@@ -114,6 +116,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | **Kanchi Dividend Review Monitor** (`kanchi-dividend-review-monitor`) | 本番 | はい | はい | 86.6% |
 | **Kanchi Dividend SOP** (`kanchi-dividend-sop`) | 本番 | はい | はい | 87.0% |
 | **Kanchi Dividend US Tax Accounting** (`kanchi-dividend-us-tax-accounting`) | 本番 | はい | はい | 100.0% |
+| **Lookahead Bias Tester** (`lookahead-bias-tester`) | その他 (experimental) | はい | はい | not yet measured |
 | **Macro Regime Detector** (`macro-regime-detector`) | 本番 | はい | はい | 87.0% |
 | **manifoldbt Backtester** (`manifoldbt-backtester`) | ベータ | はい | はい | 87.8% |
 | **Market Breadth Analyzer** (`market-breadth-analyzer`) | 本番 | はい | はい | 93.5% |
@@ -130,6 +133,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | **Position Sizer** (`position-sizer`) | 本番 | はい | はい | 95.1% |
 | **Pre-Trade Discipline Gate** (`pre-trade-discipline-gate`) | 本番 | はい | はい | 93.3% |
 | **Quant Method Selector** (`quant-method-selector`) | その他 (experimental) | いいえ | はい | not yet measured |
+| **Rebound Episode Analyzer** (`rebound-episode-analyzer`) | その他 (experimental) | はい | はい | not yet measured |
 | **Relative Strength Ranker** (`relative-strength-ranker`) | ベータ | はい | はい | 86.2% |
 | **Residual Edge Analyzer** (`residual-edge-analyzer`) | ベータ | はい | はい | 82.4% |
 | **Scenario Analyzer** (`scenario-analyzer`) | 本番 | いいえ | はい | not yet measured |
@@ -144,6 +148,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | **Stockbee Exhaustion Hammer Screener** (`stockbee-exhaustion-hammer-screener`) | ベータ | はい | はい | 87.6% |
 | **Stockbee Momentum Burst Screener** (`stockbee-momentum-burst-screener`) | ベータ | はい | はい | 85.8% |
 | **Stockbee Setup Fluency Trainer** (`stockbee-setup-fluency-trainer`) | ベータ | はい | はい | 89.3% |
+| **Strategy Ablation Analyzer** (`strategy-ablation-analyzer`) | その他 (experimental) | はい | はい | not yet measured |
 | **Strategy Pivot Designer** (`strategy-pivot-designer`) | 本番 | はい | はい | 94.1% |
 | **Strategy Portfolio Analyzer** (`strategy-portfolio-analyzer`) | ベータ | はい | はい | 94.5% |
 | **Strategy Research Journal** (`strategy-research-journal`) | ベータ | はい | はい | 91.4% |
@@ -177,14 +182,14 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | open\_high\_severity\_issues | not applicable (live issue state) | 2026-12-22T14:10:04Z | https://github.com/tradermonty/claude-trading-skills/issues |
 | last\_successful\_ci\_timestamp | 67525e633376c04e91d259853f2f4951879158e8 | 2026-12-21T16:53:36Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50849032790 |
 | drift\_status | b1d0c9909422fe83add4c667097401c366404c9e | 2026-12-22T06:28:13Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50988495309 |
-| production\_verification\_declarations | 6f530aa3e1a3c84d0915e083cd5e86825c508928 | 2026-12-22T14:10:04Z | skills-index.yaml; config/ci-test-policy.yaml; examples/workflows/replay-coverage.yaml |
+| production\_verification\_declarations | not-yet-measured | not-yet-measured | skills-index.yaml |
 | executed\_smoke\_count | b1d0c9909422fe83add4c667097401c366404c9e | 2026-12-22T06:24:09Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50988743663/artifacts/17518008327 |
 | workflow\_replay | b1d0c9909422fe83add4c667097401c366404c9e | 2026-12-22T06:28:13Z | https://github.com/tradermonty/claude-trading-skills/actions/runs/50988495309/artifacts/17517677906 |
 | latest\_successful\_live\_sample | not-yet-measured | not-yet-measured | not-yet-measured |
 
 ## 本番スキルの検証宣言
 
-カタログ上の宣言です。この収集処理は元の監査を再実行しません。
+現在の skills-index.yaml で本番に指定されたスキルの検証宣言を集計しています。監査の再実行は行いません。
 
 | Axis | passed | not_verified | not_applicable |
 |---|---:|---:|---:|
@@ -192,8 +197,8 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | empirical\_validation | 0 | 55 | 8 |
 | end\_to\_end\_replay | 4 | 33 | 26 |
 | financial\_logic\_review | 0 | 62 | 1 |
-| instruction\_contract | 3 | 60 | 0 |
-| security\_review | 23 | 40 | 0 |
+| instruction\_contract | 4 | 59 | 0 |
+| security\_review | 17 | 46 | 0 |
 | unit\_tests | 16 | 44 | 3 |
 | workflow\_contract | 4 | 33 | 26 |
 
