@@ -19,7 +19,7 @@ generated: true
 
 | 合計 | 本番 | ベータ | 知識のみ | 実行可能 | 実行可能・テストあり | 実行可能・テストなし |
 |---:|---:|---:|---:|---:|---:|---:|
-| 93 | 63 | 19 | 3 | 88 | 88 | 0 |
+| 94 | 64 | 18 | 3 | 89 | 89 | 0 |
 
 「知識のみ」はカタログの分類です。実行可能なスキルにはテストとパッケージ初期化用ファイルを除くPython コードがあります。テストの有無は `scripts/tests/` または `tests/` 直下の `test_*.py` で判定します。合否はこの集計に含めません。
 
@@ -27,7 +27,7 @@ generated: true
 
 - 全体カバレッジ目標: 75.0%
 - 全体カバレッジ下限: 75.0%
-- テストがある実行可能スキルの割合: 100.0% (88/88)
+- テストがある実行可能スキルの割合: 100.0% (89/89)
 - 許容失敗: 0 (目標 0)
 
 ## E2E リプレイ
@@ -43,7 +43,7 @@ generated: true
 | FINVIZ | 4 |
 | ALPACA | 2 |
 | その他の外部プロバイダ | 8 |
-| オフライン（外部データなし） | 48 |
+| オフライン（外部データなし） | 49 |
 
 ## ベータパイプライン
 
@@ -66,7 +66,6 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | `stockbee-setup-fluency-trainer` | 177 days |
 | `strategy-portfolio-analyzer` | 3 days |
 | `strategy-research-journal` | 4 days |
-| `trade-performance-coach` | 211 days |
 | `trading-strategy-auditor` | 6 days |
 | `us-undervalued-growth-screener` | 113 days |
 | `vcp-intraday-entry` | 16 days |
@@ -107,6 +106,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | **Exposure Coach** (`exposure-coach`) | 本番 | はい | はい | 84.0% |
 | **Failed Rally Screener** (`failed-rally-screener`) | その他 (experimental) | はい | はい | 91.1% |
 | **Finviz Screener** (`finviz-screener`) | 本番 | はい | はい | 97.1% |
+| **Forward Test Designer** (`forward-test-designer`) | その他 (experimental) | はい | はい | not yet measured |
 | **FTD Detector** (`ftd-detector`) | 本番 | はい | はい | 90.6% |
 | **Futures Position Sizer** (`futures-position-sizer`) | 本番 | はい | はい | 94.4% |
 | **FXMacroData Calendar** (`fxmacrodata-calendar`) | ベータ | はい | はい | 96.3% |
@@ -155,7 +155,7 @@ main で現在のベータ期間が始まった日から集計日までの経過
 | **Technical Analyst** (`technical-analyst`) | 本番 | はい | はい | 79.5% |
 | **Theme Detector** (`theme-detector`) | 本番 | はい | はい | 86.1% |
 | **Trade Hypothesis Ideator** (`trade-hypothesis-ideator`) | 本番 | はい | はい | 72.9% |
-| **Trade Performance Coach** (`trade-performance-coach`) | ベータ | はい | はい | 96.2% |
+| **Trade Performance Coach** (`trade-performance-coach`) | 本番 | はい | はい | 96.2% |
 | **Trader Memory Core** (`trader-memory-core`) | 本番 | はい | はい | 86.8% |
 | **Trading Skills Navigator** (`trading-skills-navigator`) | 本番 | はい | はい | 88.2% |
 | **Trading Strategy Auditor** (`trading-strategy-auditor`) | ベータ | はい | はい | 95.7% |
@@ -193,14 +193,14 @@ main で現在のベータ期間が始まった日から集計日までの経過
 
 | Axis | passed | not_verified | not_applicable |
 |---|---:|---:|---:|
-| data\_provenance | 0 | 62 | 1 |
-| empirical\_validation | 0 | 55 | 8 |
-| end\_to\_end\_replay | 4 | 33 | 26 |
-| financial\_logic\_review | 0 | 62 | 1 |
-| instruction\_contract | 4 | 59 | 0 |
-| security\_review | 17 | 46 | 0 |
-| unit\_tests | 16 | 44 | 3 |
-| workflow\_contract | 4 | 33 | 26 |
+| data\_provenance | 0 | 62 | 2 |
+| empirical\_validation | 0 | 55 | 9 |
+| end\_to\_end\_replay | 5 | 33 | 26 |
+| financial\_logic\_review | 1 | 62 | 1 |
+| instruction\_contract | 5 | 59 | 0 |
+| security\_review | 18 | 46 | 0 |
+| unit\_tests | 17 | 44 | 3 |
+| workflow\_contract | 5 | 33 | 26 |
 
 ## ランタイム指標（スナップショット）
 
