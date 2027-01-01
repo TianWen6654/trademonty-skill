@@ -185,9 +185,11 @@ skills:
   - id: local_calculation
     type: calculation
     requirement: not_required
-    note: Pure calculation on a user-supplied price CSV; works offline
+    note: Offline price CSV calculations. Asymmetric research also uses dated strategy NAV and a declared next open.
   inputs:
   - price_history_csv
+  - strategy_nav_csv
+  - prior_weight
   - target_volatility
   - cap
   - band
@@ -195,6 +197,7 @@ skills:
   - target_weight
   - rebalance_decision
   - trade_quantity
+  - asymmetric_weight_comparison
   workflows: []
 - id: backtest-expert
   display_name: Backtest Expert
@@ -463,17 +466,17 @@ skills:
     security_review: not_verified
   operational_role:
     type: standalone
-    rationale: "Runs directly against a document before publication or review."
-  summary: Validate data quality in market analysis documents and blog articles before publication, and check
-    point-in-time equity research panels offline before edge mining.
+    rationale: "Checks documents or compares dated equity panels offline."
+  summary: Check market analysis documents and point-in-time equity panels, and compare snapshots across providers
+    offline for differences in membership, prices, corporate actions and delistings.
   timeframe: event-driven
   difficulty: beginner
   integrations:
   - id: local_calculation
     type: calculation
     requirement: not_required
-    note: Local markdown validation; works offline; Research panel manifest and CSV structural checks; no network, no
-      provider verification
+    note: Local Markdown validation, structural checks and cross-provider comparisons of research panel files.
+      No network access or direct provider verification.
   inputs:
   - markdown_document
   - research_panel_manifest
@@ -481,6 +484,7 @@ skills:
   - quality_report
   - issue_list
   - research_panel_check_report
+  - research_panel_comparison
   workflows: []
 - id: dividend-growth-pullback-screener
   display_name: Dividend Growth Pullback Screener
@@ -772,13 +776,13 @@ skills:
   status: production
   verification:
     instruction_contract: not_verified
-    unit_tests: passed
+    unit_tests: not_verified
     workflow_contract: not_verified
     end_to_end_replay: not_verified
     data_provenance: not_verified
     financial_logic_review: not_verified
     empirical_validation: not_verified
-    security_review: passed
+    security_review: not_verified
   operational_role:
     type: workflow_step
   summary: Generate and prioritize US equity long-side edge research tickets from EOD observations, then
@@ -1103,7 +1107,7 @@ skills:
   category: strategy-research
   status: experimental
   operational_role:
-    type: research_only
+    type: workflow_step
   summary: Plan a forward test before it starts. Estimate the independent trades and calendar time needed
     to detect a worthwhile effect, check error rates with a seeded simulation and fix looks and stop rules.
   timeframe: research
@@ -1123,7 +1127,8 @@ skills:
   outputs:
   - forward_test_plan
   - forward_test_review
-  workflows: []
+  workflows:
+  - research-shadow-monitoring
 - id: ftd-detector
   display_name: FTD Detector
   category: market-regime
@@ -1191,6 +1196,38 @@ skills:
   - futures_position_size
   workflows:
   - shapiro-contrarian
+- id: genetic-strategy-search
+  display_name: Genetic Strategy Search
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Compare genetic and random searches for daily trading rules with equal trial budgets.
+    Track failed attempts and check frozen finalists on separate validation data.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library and Strategy Signal Library for planning
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Signal study, permitted conditions, costs, date ranges, seeds and search limits
+  inputs:
+  - signal_catalog
+  - signal_panel
+  - daily_ohlcv
+  - search_configuration
+  outputs:
+  - search_plan
+  - search_proposals
+  - search_trials
+  - search_checkpoint
+  - strategy_shortlist
+  - journal_events
+  workflows: []
 - id: ibd-distribution-day-monitor
   display_name: IBD Distribution Day Monitor
   category: market-regime
@@ -1253,6 +1290,116 @@ skills:
   - fund_universe
   outputs:
   - flow_analysis_report
+  workflows: []
+- id: ai-judgment-backtester
+  display_name: AI Judgment Backtester
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Replay intraday choices under the same capital limits, costs and execution rules.
+    Compare recorded AI judgments with the original rules and a feature-only ranking.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Offline comparison of recorded decisions and subsequent execution observations
+  inputs:
+  - intraday_market_snapshot
+  - symbol_strategy_matrix
+  - signal_change_history
+  - execution_observations
+  - comparison_plan
+  outputs:
+  - paired_net_results
+  - opportunity_audit
+  - comparison_report
+  workflows: []
+- id: ai-trade-opportunity-ranker
+  display_name: AI Trade Opportunity Ranker
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Rank a watchlist or shortlist independently for four intraday setups. Compare the
+    original order with each review list using recorded answers or optional Jev judgments.
+  timeframe: event-driven
+  difficulty: advanced
+  integrations:
+  - id: user_input
+    type: local_file
+    requirement: required
+  - id: jev
+    type: web
+    requirement: optional
+    note: Offline replay by default. Optional Jev inference uses TYPESAFE_API_KEY only with --jev
+  inputs:
+  - intraday_market_snapshot
+  - strategy_criteria
+  - recorded_answers_or_jev
+  outputs:
+  - symbol_strategy_matrix
+  - strategy_review_rankings
+  - judgment_history
+  workflows: []
+- id: trade-signal-monitor
+  display_name: Trade Signal Monitor
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Track intraday setups by symbol and strategy in watchlist order. See which candidates
+    just appeared, which persisted and which expired while the feed was silent.
+  timeframe: event-driven
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Offline review of market snapshots, ranked or rules-only decisions and observation times
+  inputs:
+  - intraday_market_snapshot
+  - symbol_strategy_matrix
+  - observation_clock
+  outputs:
+  - watchlist_state
+  - strategy_review_rankings
+  - signal_change_history
+  workflows: []
+- id: intraday-market-state-builder
+  display_name: Intraday Market State Builder
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Reconstruct a watchlist from data received by a chosen cutoff. Separate closed and
+    partial bars, flag stale or missing observations and estimate trade flow from quotes.
+  timeframe: event-driven
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Ordered watchlist, session schedule, cutoff and timestamped observations
+  inputs:
+  - ordered_watchlist
+  - session_schedule
+  - decision_cutoff
+  - timestamped_observations
+  outputs:
+  - intraday_market_snapshot
   workflows: []
 - id: japan-trader-tax-guide
   display_name: Japan Trader Tax Guide
@@ -1783,6 +1930,65 @@ skills:
   workflows:
   - earnings-weekly
   - stockbee-ep-daily
+- id: portfolio-complement-search
+  display_name: Portfolio Complement Search
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Test one addition at a time against the same portfolio, cash and passive alternatives.
+    Track every allocation and shortlist candidates for independent evaluation after costs.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library with strategy-portfolio-analyzer installed alongside this skill
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Base portfolio, dated net series, candidate pool, funding rules and search limits
+  inputs:
+  - strategy_portfolio_analysis_manifest
+  - strategy_net_series
+  - portfolio_complement_search
+  outputs:
+  - portfolio_complement_plan
+  - portfolio_comparison_table
+  - portfolio_complement_results
+  - journal_events
+  - portfolio_complement_frozen_scenario
+  - auditor_a10_pair
+  workflows: []
+- id: portfolio-ledger-reconciler
+  display_name: Portfolio Ledger Reconciler
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Rebuild daily cash, holdings and NAV from recorded fills, settlements and corporate actions.
+    Trace the first discrepancy against independent snapshots to the relevant events.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Opening balances, dated events, unadjusted prices and independent daily snapshots
+  inputs:
+  - opening_balances
+  - ledger_events
+  - unadjusted_marks
+  - daily_snapshots
+  outputs:
+  - daily_portfolio_ledger
+  - discrepancy_report
+  workflows: []
 - id: portfolio-manager
   display_name: Portfolio Manager
   category: core-portfolio
@@ -1915,6 +2121,35 @@ skills:
   - rebound_episode_report
   - signal_episode_map
   - auditor_episodes
+  workflows: []
+- id: research-sequence-runner
+  display_name: Research Sequence Runner
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Resume an offline strategy study from verified results, track exclusions and freeze one
+    candidate before releasing a final evaluation to a trusted runner. Review missing audit evidence.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library with the local backtesting skill bundle
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Sequence configuration, research journal, pinned data and trusted evaluation replies
+  inputs:
+  - sequence_configuration
+  - research_journal
+  - evaluation_results
+  outputs:
+  - sequence_status
+  - decision_log
+  - frozen_request
+  - audit_report
   workflows: []
 - id: residual-edge-analyzer
   display_name: Residual Edge Analyzer
@@ -2156,6 +2391,32 @@ skills:
   - druckenmiller_synthesis_report
   workflows:
   - multi-asset-opportunity-daily
+- id: start-date-risk-analyzer
+  display_name: Start Date Risk Analyzer
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Compare losses, drawdowns and recovery across starting months over 3, 6 and 12 months.
+    Separate ongoing strategy history from independent new-account replays and flag missing observations.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Local manifest with a calendar, start dates and fees, plus dated NAV or return CSVs for each scenario
+  inputs:
+  - start_date_risk_manifest
+  - strategy_net_series
+  - optional_new_account_replays
+  outputs:
+  - start_date_risk_report
+  workflows: []
 - id: stockbee-20pct-study
   display_name: Stockbee 20% Study
   category: strategy-research
@@ -2420,11 +2681,12 @@ skills:
   - id: user_input
     type: local_file
     requirement: required
-    note: Dated net NAV or return CSVs bound by SHA-256, and optional holdings snapshots
+    note: Dated net NAV or return CSVs bound by SHA-256, optional holdings snapshots and interval activity flags
   inputs:
   - strategy_portfolio_analysis_manifest
   - strategy_net_series
   - optional_holdings_snapshots
+  - optional_strategy_activity
   outputs:
   - strategy_portfolio_analysis_report
   - scenario_nav_series
@@ -2435,7 +2697,7 @@ skills:
   category: strategy-research
   status: beta
   operational_role:
-    type: research_only
+    type: workflow_step
   summary: Keep an offline append-only journal of hypotheses, revisions, trials, rejections and holdout
     access across backtest rounds; counts attempts transparently and never authorizes trading.
   timeframe: research
@@ -2456,6 +2718,65 @@ skills:
   - research_journal_snapshot
   - revision_diff
   - strategy_trial_ledger
+  workflows:
+  - research-shadow-monitoring
+- id: strategy-robustness-tester
+  display_name: Strategy Robustness Tester
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Compare reruns of a frozen strategy after small parameter changes, delayed fills, price noise
+    and randomized entry timing. Check the baseline and flag missing trials before exporting sensitivity evidence.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Frozen study, dated baseline and comparator, rerun results from a trusted local backtester
+  inputs:
+  - strategy_robustness_study
+  - strategy_evaluation_result
+  outputs:
+  - strategy_robustness_plan
+  - strategy_evaluation_request
+  - strategy_robustness_report
+  - journal_events
+  - strategy_sensitivity_evidence
+  workflows: []
+- id: strategy-signal-library
+  display_name: Strategy Signal Library
+  category: strategy-research
+  status: experimental
+  operational_role:
+    type: research_only
+  summary: Evaluate six daily indicators and their conditions using only data available at each decision.
+    Trace the source bars and explain why a result is true, false or unknown.
+  timeframe: research
+  difficulty: advanced
+  integrations:
+  - id: local_calculation
+    type: calculation
+    requirement: not_required
+    note: Offline Python standard library
+  - id: user_input
+    type: local_file
+    requirement: required
+    note: Blueprint features, dated OHLCV, session calendar and decision times
+  inputs:
+  - strategy_blueprint_json
+  - daily_ohlcv
+  - session_grid
+  - signal_conditions
+  outputs:
+  - signal_catalog
+  - signal_panel
+  - signal_coverage
   workflows: []
 - id: technical-analyst
   display_name: Technical Analyst
@@ -2469,7 +2790,7 @@ skills:
     data_provenance: not_verified
     financial_logic_review: not_verified
     empirical_validation: not_verified
-    security_review: passed
+    security_review: not_verified
   operational_role:
     type: workflow_step
   summary: This skill should be used when analyzing weekly price charts for stocks, stock indices, cryptocurrencies,
@@ -2689,7 +3010,7 @@ skills:
   category: strategy-research
   status: beta
   operational_role:
-    type: research_only
+    type: workflow_step
   summary: Audit a completed backtest by binding evidence files to the run, recomputing metrics from
     dated series, and ending with one research disposition; never authorizes live trading.
   timeframe: research
@@ -2712,7 +3033,8 @@ skills:
   outputs:
   - strategy_audit_report
   - research_disposition
-  workflows: []
+  workflows:
+  - research-shadow-monitoring
 - id: uptrend-analyzer
   display_name: Uptrend Analyzer
   category: market-regime
@@ -2860,7 +3182,7 @@ skills:
     data_provenance: not_verified
     financial_logic_review: not_verified
     empirical_validation: not_verified
-    security_review: passed
+    security_review: not_verified
   operational_role:
     type: workflow_step
   summary: Screen S&P 500 or all US-listed stocks for Mark Minervini's VCP and related bases, with a Focus List and breakouts-today flags.

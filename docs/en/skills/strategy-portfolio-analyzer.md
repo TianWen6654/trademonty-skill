@@ -102,10 +102,68 @@ python3 skills/strategy-portfolio-analyzer/scripts/portfolio_analyzer.py export-
 
 The export writes `base_portfolio.csv`, `portfolio_with_candidate.csv` and `manifest_fragment.json`. It is refused, with exit 2, for an unknown scenario, the base, a generated control, a parent that is not the base, or a base that already holds the candidate. A defensive check also confirms the pair shares capital, currency, rebalance, cost model and dates. Merge the fragment into an audit manifest that carries your own claim. The export never writes a claim and never says the pair passed an audit. See `references/auditor-export.md`.
 
+### Do both strategies lose on the same days?
+
+Run the fictional example from the repository root.
+
+<!-- exec: offline -->
+```bash
+python3 skills/strategy-portfolio-analyzer/scripts/portfolio_analyzer.py analyze \
+  --manifest skills/strategy-portfolio-analyzer/assets/examples/joint-activity/manifest.json \
+  --output-dir reports/
+```
+
+Each strategy took risk alone on 16 days. Both took risk on eight other days, with matching returns on all eight. Read the results in `analysis.md` or under `redundancy.activity` in `analysis.json`.
+
+| Sample | Sessions | Pearson correlation | Both lost | B lost given A lost | A lost given B lost |
+|---|---:|---:|---:|---:|---:|
+| All dates | 40 | 1/3 | 4/40 | 4/12 | 4/12 |
+| Both active | 8 | 1 | 4/8 | 4/4 | 4/4 |
+
+The same four joint losses account for 10% of all days and 50% of shared days. A shared day can include trades at different times. Eight observations give little evidence about future diversification.
+
+To use your own records, add an optional `activity` object to the manifest. Set `path` and `sha256` for one CSV with the exact header `start_date,date,strategy_id,active`. Set `interval` to `previous_aligned_close_to_close` and `definition` to `any_gross_exposure`. Each interval begins just after the previous aligned close (`start_date`) and includes the current close (`date`).
+
+- Use `1` for any nonzero gross exposure outside cash, including an intraday round trip with a flat return. Use `0` only if the strategy stayed idle throughout.
+- Supply at most one row per date and strategy. Use `unknown` or omit the row if only a closing snapshot is available. Portfolio weights and returns cannot establish activity.
+- Set `fixed_before_outcomes` to `true` if both the activity definition and the minimum sample size were set before seeing results. Otherwise use `false` to flag a retrospective analysis.
+- `minimum_observations` (integer from 2 to 200,000, default 2) applies to the two activity correlations. The report distinguishes too few observations from zero variance. Loss frequencies remain available whenever their denominator is positive.
+
+Check that the counts for both active, A only, B only, both idle and unknown add up to all aligned dates. If either flag is missing, the date counts as unknown and stays in the full sample. The comparison keeps net returns as supplied, including idle cash income, and excludes pairs involving the separate cash sleeve. The existing full-period analysis stays unchanged.
+
+### Did the timing of allocation changes help after costs?
+
+Replay two fictional intervals starting with USD 1,000. Strategy `a` gains 20% and then loses 20%. Cash earns 0% and then 2%. Moving money into or out of `a` costs 1% of the amount traded. All three portfolios start from the same 75/25 mix and can rebalance at the same daily closes.
+
+<!-- exec: offline -->
+```bash
+python3 skills/strategy-portfolio-analyzer/scripts/portfolio_analyzer.py analyze \
+  --manifest skills/strategy-portfolio-analyzer/assets/examples/allocation-timing/manifest.json \
+  --output-dir reports/
+```
+
+| Policy | Target for `a` and cash | Terminal NAV (USD) |
+|---|---|---:|
+| `fixed` | Predeclared 75/25 | 982.93 |
+| `hindsight` | Retrospective average 50/50 | 998.04 |
+| `recorded` | 100/0, then 0/100 at the February 6 close | 1,208.73 |
+
+The recorded portfolio earns the return on `a` through February 6, pays $11.97 to switch at the close and earns cash income in the next interval. It finishes **$225.80** above the fixed portfolio. Calculated before rounding, the average mix beats the fixed mix by $15.11 and the recorded path beats the average mix by $210.69. The average uses actual weights entering each interval, including drift and cash. It was knowable only afterward, so this split cannot establish repeatable timing skill.
+
+To replay your own records, add `allocation_timing` to the manifest.
+
+- Name a predeclared `fixed_scenario_id` and set `provenance.scenarios.fixed_before_outcomes` to `true` only with supporting records.
+- Supply all weights at the aligned starting close and each change. Check `information_cutoff <= decision_at <= effective_at` in UTC. The effective time must match `close_utc` or that date's `close_overrides` entry at a scheduled close with a return still to come.
+- Set `between_changes` to `rebalance_to_last_target`. Each portfolio restores its latest target at every scheduled rebalance.
+
+Read `allocation_timing.comparisons` in `analysis.json`. In `recorded_minus_fixed`, the invested sleeve contributes $222.50 and cash adds $18.25 before allocation costs. After extra fees and their effect on later returns, the difference in dollars is `222.50 + 18.25 − 14.095 − 0.853775 = 225.801225`. Check that the residual is near zero.
+
+The four files under `timing/` trace NAV, weights, turnover and attribution even with `--audit-trail never`. Keep these records private. They are for offline research and stay outside the auditor export.
+
 ## 6. Understanding the Output
 
 - `analysis.md`: the lead summary covers predeclared scenarios only, in this order: what changed, what overlaps, cash and passive comparison, crisis benefit and normal-period drag, limit breaches, missing evidence.
-- `analysis.json`: the full report, sorted keys, floats rounded to 10 decimals.
+- `analysis.json`: the full report with sorted keys. Most results round to 10 decimal places. The optional `allocation_timing` section keeps full precision.
 - `scenarios/<id>_nav.csv`: net NAV, net return, NAV before incremental costs, cost and turnover per date.
 - `audit_trail/<id>_weights.csv`: weights, trades, costs per date and phase.
 - Correlation and overlap matrices as CSV.

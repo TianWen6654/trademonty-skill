@@ -44,21 +44,32 @@ HAND_WRITTEN = frozenset(
         "finviz-screener",
         "market-breadth-analyzer",
         "market-news-analyst",
+        "portfolio-complement-search",
+        "portfolio-ledger-reconciler",
         "position-sizer",
         "blind-backtest-replication",
+        "ai-judgment-backtester",
+        "ai-trade-opportunity-ranker",
+        "trade-signal-monitor",
+        "intraday-market-state-builder",
         "lookahead-bias-tester",
         "execution-feasibility-analyzer",
         "cross-sectional-edge-miner",
         "event-edge-miner",
         "failed-rally-screener",
         "forward-test-designer",
+        "genetic-strategy-search",
         "quant-method-selector",
         "rebound-episode-analyzer",
         "relative-strength-ranker",
         "theme-detector",
+        "start-date-risk-analyzer",
         "strategy-ablation-analyzer",
         "strategy-portfolio-analyzer",
+        "research-sequence-runner",
         "strategy-research-journal",
+        "strategy-robustness-tester",
+        "strategy-signal-library",
         "trading-strategy-auditor",
         "us-market-bubble-detector",
         "us-stock-analysis",
@@ -303,6 +314,8 @@ def api_badges(api_info: dict | None) -> str:
         has_required = True
     elif "Optional" in alpaca:
         badges.append('<span class="badge badge-optional">Alpaca Optional</span>')
+    if "TYPESAFE_API_KEY" in api_info.get("notes", ""):
+        badges.append('<span class="badge badge-optional">Jev Optional</span>')
 
     if not badges:
         badges.append('<span class="badge badge-free">No API</span>')
@@ -340,6 +353,8 @@ def api_badges_ja(api_info: dict | None) -> str:
         has_required = True
     elif "Optional" in alpaca:
         badges.append('<span class="badge badge-optional">Alpaca任意</span>')
+    if "TYPESAFE_API_KEY" in api_info.get("notes", ""):
+        badges.append('<span class="badge badge-optional">Jev任意</span>')
 
     if not badges:
         badges.append('<span class="badge badge-free">API不要</span>')
@@ -868,6 +883,7 @@ generated: true
 def _title_case(slug: str) -> str:
     """Convert slug to title case, preserving known acronyms."""
     acronyms = {
+        "ai": "AI",
         "us": "US",
         "vcp": "VCP",
         "canslim": "CANSLIM",
